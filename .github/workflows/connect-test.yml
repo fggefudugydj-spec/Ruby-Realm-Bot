@@ -21,6 +21,29 @@ jobs:
           node-version: 24
       - name: Install dependencies
         run: npm install --no-audit --no-fund
+      - name: Diagnose Aternos NetherNet endpoint
+        env:
+          MC_HOST: ViableJarl7233.aternos.me
+          MC_PORT: "19132"
+        run: |
+          node <<'NODE'
+          const url = `http://${process.env.MC_HOST}:${process.env.MC_PORT}/v1/join`;
+          const controller = new AbortController();
+          const timer = setTimeout(() => controller.abort(), 10000);
+          (async () => {
+            try {
+              const response = await fetch(url, { signal: controller.signal });
+              const body = await response.text();
+              console.log(`NetherNet HTTP endpoint status: ${response.status}`);
+              console.log(`Response: ${body.slice(0, 1200) || "(empty)"}`);
+            } catch (error) {
+              console.error("NetherNet HTTP endpoint check failed:", error.name, error.message);
+              process.exitCode = 1;
+            } finally {
+              clearTimeout(timer);
+            }
+          })();
+          NODE
       - name: Test Bedrock connection (45 seconds max)
         env:
           MC_HOST: ViableJarl7233.aternos.me
