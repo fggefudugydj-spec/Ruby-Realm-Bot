@@ -1,11 +1,16 @@
-// مكان الأوامر العربية القادمة. لا توجد أوامر لعب مفعلة في النسخة الأولية.
 const COMMANDS = {
-  help: "أهلًا! أنا Ruby، مساعد سيرفر Ruby Realm. ميزاتي ما زالت قيد التطوير."
+  help: "أوامر Ruby: مساعدة، مرحبا، من أنت؟",
+  hello: "أهلًا بك! أنا Ruby، مساعد سيرفر Ruby Realm.",
+  identity: "أنا Ruby، بوت مساعد في سيرفر Ruby Realm. ما زلت قيد التطوير."
 };
 
 function getReply(message) {
   const text = String(message || "").trim().toLowerCase();
-  if (text === "مساعدة" || text === "!help" || text === "help") return COMMANDS.help;
+
+  if (["مساعدة", "!help", "help"].includes(text)) return COMMANDS.help;
+  if (["مرحبا", "مرحباً", "هلا", "السلام عليكم"].includes(text)) return COMMANDS.hello;
+  if (["من أنت", "من انت", "من أنت؟", "من انت؟"].includes(text)) return COMMANDS.identity;
+
   return null;
 }
 
