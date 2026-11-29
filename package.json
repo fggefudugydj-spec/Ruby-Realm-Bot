@@ -1,0 +1,12 @@
+{
+  "name": "ruby-realm-bot",
+  "version": "1.0.0",
+  "description": "Arabic helper bot for a Minecraft Bedrock server",
+  "main": "src/index.js",
+  "scripts": { "start": "node src/index.js" },
+  "engines": { "node": ">=20" },
+  "dependencies": {
+    "bedrock-protocol": "^3.50.0",
+    "dotenv": "^16.4.7"
+  }
+}
