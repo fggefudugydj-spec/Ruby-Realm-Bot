@@ -11,7 +11,7 @@ on:
 jobs:
   connection-test:
     runs-on: ubuntu-latest
-    timeout-minutes: 2
+    timeout-minutes: 3
     steps:
       - name: Checkout
         uses: actions/checkout@v4
@@ -32,10 +32,11 @@ jobs:
           const timer = setTimeout(() => controller.abort(), 10000);
           (async () => {
             try {
-              const response = await fetch(url, { signal: controller.signal });
+              const response = await fetch(url, { signal: controller.signal, redirect: "error" });
               const body = await response.text();
               console.log(`NetherNet HTTP endpoint status: ${response.status}`);
               console.log(`Response: ${body.slice(0, 1200) || "(empty)"}`);
+              if (!response.ok) process.exitCode = 1;
             } catch (error) {
               console.error("NetherNet HTTP endpoint check failed:", error.name, error.message);
               process.exitCode = 1;
@@ -50,6 +51,7 @@ jobs:
           MC_PORT: "19132"
           BOT_USERNAME: Ruby
           OFFLINE_MODE: "true"
+          MC_SERVER_KEY: ${{ secrets.MC_SERVER_KEY }}
         run: |
           node <<'NODE'
           const bedrock = require("bedrock-protocol");
@@ -67,17 +69,21 @@ jobs:
             process.exit(code);
           };
 
-          console.log(`Testing Bedrock connection to ${host}:${port}`);
+          console.log(`Testing NetherNet HTTP connection to ${host}:${port}`);
           client = bedrock.createClient({
             host, port, username,
             offline: process.env.OFFLINE_MODE !== "false",
+            nethernet: {
+              signalling: "http",
+              ...(process.env.MC_SERVER_KEY ? { serverKey: process.env.MC_SERVER_KEY } : {})
+            },
             connectTimeout: 20000
           });
 
           client.on("join", () => finish(0, "SUCCESS: Ruby joined the Bedrock server."));
           client.on("error", (error) => {
             console.error("Connection error:", error.message);
-            finish(1, "FAILED: Ruby could not connect.");
+            finish(1, "FAILED: Ruby could not connect. Check the server identity pin and server status.");
           });
           client.on("disconnect", (packet) => {
             console.error("Disconnected:", packet);
