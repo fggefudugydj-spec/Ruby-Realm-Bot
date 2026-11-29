@@ -6,6 +6,7 @@ const { getReply } = require("./commands");
 const host = process.env.MC_HOST || "ViableJarl7233.aternos.me";
 const port = Number(process.env.MC_PORT || 19132);
 const username = process.env.BOT_USERNAME || "Ruby";
+const serverKey = process.env.MC_SERVER_KEY;
 
 if (!Number.isInteger(port) || port < 1 || port > 65535) {
   throw new Error("MC_PORT must be a valid port number.");
@@ -13,13 +14,20 @@ if (!Number.isInteger(port) || port < 1 || port > 65535) {
 
 console.log(`Ruby is connecting to ${host}:${port}...`);
 console.log("تنبيه: يجب أن يكون السيرفر شغالًا وأن تسمح إعداداته بدخول البوت.");
+if (!serverKey) {
+  console.log("لم يتم ضبط MC_SERVER_KEY بعد؛ سيعرض Ruby بصمة هوية السيرفر ويرفض الاتصال حتى تثبيتها.");
+}
 
 const client = bedrock.createClient({
   host,
   port,
   username,
   offline: process.env.OFFLINE_MODE !== "false",
-  connectTimeout: 15000
+  nethernet: {
+    signalling: "http",
+    ...(serverKey ? { serverKey } : {})
+  },
+  connectTimeout: 20000
 });
 
 function sendChat(message) {
@@ -44,8 +52,6 @@ client.on("text", (packet) => {
   const sender = String(packet.source_name || "");
 
   if (message) console.log("[الدردشة]", sender ? sender + ": " : "", message);
-
-  // لا يرد Ruby على رسائله هو حتى لا يدخل في حلقة ردود.
   if (sender && sender.toLowerCase() === username.toLowerCase()) return;
   if (packet.type && packet.type !== "chat") return;
 
@@ -63,7 +69,6 @@ client.on("text", (packet) => {
 client.on("disconnect", (packet) => {
   console.log("انقطع اتصال Ruby:", packet);
 });
-
 client.on("close", () => console.log("أُغلق الاتصال."));
 client.on("error", (error) => console.error("خطأ اتصال:", error.message));
 
