@@ -6,7 +6,10 @@
   "scripts": { "start": "node src/index.js" },
   "engines": { "node": ">=24" },
   "dependencies": {
-    "bedrock-protocol": "^3.61.0",
+    "bedrock-protocol": "github:PrismarineJS/bedrock-protocol#b4160368b7e5272ccdd435f75459220c167fe4e4",
     "dotenv": "^16.4.7"
+  },
+  "overrides": {
+    "nethernet": "^1.1.2"
   }
 }
