@@ -29,3 +29,22 @@ jobs:
         run: |
           node --check src/index.js
           node --check src/commands.js
+          node --check src/connect-test.js
+
+  connection-test:
+    if: github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Get project files
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Install dependencies
+        run: npm install
+
+      - name: Test connection to Aternos
+        run: node src/connect-test.js
