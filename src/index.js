@@ -1,6 +1,7 @@
 require("dotenv").config();
 const bedrock = require("bedrock-protocol");
 const readline = require("node:readline");
+const { getReply } = require("./commands");
 
 const host = process.env.MC_HOST || "ViableJarl7233.aternos.me";
 const port = Number(process.env.MC_PORT || 19132);
@@ -21,14 +22,42 @@ const client = bedrock.createClient({
   connectTimeout: 15000
 });
 
+function sendChat(message) {
+  if (!message) return;
+  client.queue("text", {
+    type: "chat",
+    needs_translation: false,
+    source_name: username,
+    message: String(message).slice(0, 256),
+    xuid: "",
+    platform_chat_id: ""
+  });
+}
+
 client.on("join", () => {
   console.log("تم اتصال Ruby بالسيرفر!");
-  console.log("اكتب رسالة ثم اضغط Enter لإرسالها داخل اللعبة.");
+  console.log("Ruby جاهز للرد على: مساعدة، مرحبا، من أنت؟");
 });
 
 client.on("text", (packet) => {
-  const message = packet.message || packet.parameters?.join(" ") || "";
-  if (message) console.log("[الدردشة]", message);
+  const message = String(packet.message || packet.parameters?.join(" ") || "").trim();
+  const sender = String(packet.source_name || "");
+
+  if (message) console.log("[الدردشة]", sender ? sender + ": " : "", message);
+
+  // لا يرد Ruby على رسائله هو حتى لا يدخل في حلقة ردود.
+  if (sender && sender.toLowerCase() === username.toLowerCase()) return;
+  if (packet.type && packet.type !== "chat") return;
+
+  const reply = getReply(message);
+  if (reply) {
+    try {
+      sendChat(reply);
+      console.log("[Ruby] رد على", sender || "لاعب");
+    } catch (error) {
+      console.error("تعذر إرسال الرد:", error.message);
+    }
+  }
 });
 
 client.on("disconnect", (packet) => {
@@ -47,14 +76,7 @@ rl.on("line", (line) => {
     return;
   }
   try {
-    client.queue("text", {
-      type: "chat",
-      needs_translation: false,
-      source_name: username,
-      message,
-      xuid: "",
-      platform_chat_id: ""
-    });
+    sendChat(message);
   } catch (error) {
     console.error("تعذر إرسال الرسالة:", error.message);
   }
