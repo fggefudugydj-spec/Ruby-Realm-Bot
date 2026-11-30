@@ -8,8 +8,5 @@
   "dependencies": {
     "bedrock-protocol": "github:PrismarineJS/bedrock-protocol#b4160368b7e5272ccdd435f75459220c167fe4e4",
     "dotenv": "^16.4.7"
-  },
-  "overrides": {
-    "nethernet": "^1.1.2"
   }
 }
