@@ -21,6 +21,8 @@ jobs:
           node-version: 24
       - name: Install dependencies
         run: npm install --no-audit --no-fund
+      - name: Verify NetherNet dependency
+        run: npm ls nethernet
       - name: Diagnose Aternos NetherNet endpoint
         env:
           MC_HOST: ViableJarl7233.aternos.me
