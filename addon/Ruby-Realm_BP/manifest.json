@@ -1,0 +1,23 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Ruby Realm - Behavior Pack",
+    "description": "Adds Ruby, a tameable companion for your Bedrock world.",
+    "uuid": "a84f2b3c-71d6-4a98-9c2f-5d7e8a1b3c40",
+    "version": [1, 0, 0],
+    "min_engine_version": [1, 26, 0]
+  },
+  "modules": [
+    {
+      "type": "data",
+      "uuid": "b95a3c4d-82e7-4ba9-ad30-6e8f9b2c4d51",
+      "version": [1, 0, 0]
+    }
+  ],
+  "dependencies": [
+    {
+      "uuid": "c06b4d5e-93f8-4cba-be41-7f90ac3d5e62",
+      "version": [1, 0, 0]
+    }
+  ]
+}
