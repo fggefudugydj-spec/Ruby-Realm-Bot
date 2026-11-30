@@ -33,3 +33,10 @@ npm start
 1. اختبار اتصال Bedrock.
 2. إضافة أوامر عربية بسيطة وآمنة.
 3. إضافة ميزات متابعة اللاعب بعد اختبار التوافق مع إصدار السيرفر.
+
+
+## Minecraft Bedrock Add-On (new installation method)
+
+The project now includes a Bedrock add-on that can be imported into an existing world. It adds Ruby as a tameable companion; it does not require the Aternos server or a separate Node.js bot process.
+
+See [addon/README.md](addon/README.md) for installation and in-world spawn instructions. Download the `Ruby-Realm.mcaddon` file from the **Ruby Realm - Build Ruby Realm Add-On** workflow artifact in GitHub Actions.
