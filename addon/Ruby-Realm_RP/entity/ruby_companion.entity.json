@@ -1,0 +1,24 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "ruby:companion",
+      "materials": {
+        "default": "entity_alphatest"
+      },
+      "textures": {
+        "default": "textures/entity/wolf/wolf"
+      },
+      "geometry": {
+        "default": "geometry.wolf"
+      },
+      "render_controllers": [
+        "controller.render.default"
+      ],
+      "spawn_egg": {
+        "base_color": "#8B1A1A",
+        "overlay_color": "#F4C2C2"
+      }
+    }
+  }
+}
