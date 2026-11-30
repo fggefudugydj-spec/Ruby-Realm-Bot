@@ -7,12 +7,14 @@ const host = process.env.MC_HOST || "ViableJarl7233.aternos.me";
 const port = Number(process.env.MC_PORT || 19132);
 const username = process.env.BOT_USERNAME || "Ruby";
 const serverKey = process.env.MC_SERVER_KEY;
+const signallingUrl = process.env.MC_SIGNAL_URL || `https://${host}:${port}`;
 
 if (!Number.isInteger(port) || port < 1 || port > 65535) {
   throw new Error("MC_PORT must be a valid port number.");
 }
 
 console.log(`Ruby is connecting to ${host}:${port}...`);
+console.log(`NetherNet signalling URL: ${signallingUrl}`);
 console.log("تنبيه: يجب أن يكون السيرفر شغالًا وأن تسمح إعداداته بدخول البوت.");
 if (!serverKey) {
   console.log("لم يتم ضبط MC_SERVER_KEY بعد؛ سيعرض Ruby بصمة هوية السيرفر ويرفض الاتصال حتى تثبيتها.");
@@ -25,6 +27,7 @@ const client = bedrock.createClient({
   offline: process.env.OFFLINE_MODE !== "false",
   nethernet: {
     signalling: "http",
+    url: signallingUrl,
     ...(serverKey ? { serverKey } : {})
   },
   connectTimeout: 20000
