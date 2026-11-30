@@ -1,0 +1,43 @@
+name: Build Ruby Realm Add-On
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - "addon/**"
+      - ".github/workflows/build-addon.yml"
+
+jobs:
+  build-addon:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Validate add-on JSON
+        run: |
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          for path in Path("addon").rglob("*.json"):
+              json.loads(path.read_text(encoding="utf-8"))
+              print(f"Valid JSON: {path}")
+          PY
+
+      - name: Package Bedrock add-on
+        run: |
+          mkdir -p dist
+          cd addon
+          zip -qr ../dist/Ruby-Realm_BP.mcpack Ruby-Realm_BP
+          zip -qr ../dist/Ruby-Realm_RP.mcpack Ruby-Realm_RP
+          cd ../dist
+          zip -q Ruby-Realm.mcaddon Ruby-Realm_BP.mcpack Ruby-Realm_RP.mcpack
+          ls -lh Ruby-Realm.mcaddon
+
+      - name: Upload installable add-on
+        uses: actions/upload-artifact@v4
+        with:
+          name: Ruby-Realm-Bedrock-AddOn
+          path: dist/Ruby-Realm.mcaddon
+          if-no-files-found: error
+          retention-days: 30
