@@ -3,22 +3,11 @@
   "minecraft:client_entity": {
     "description": {
       "identifier": "ruby:companion",
-      "materials": {
-        "default": "entity_alphatest"
-      },
-      "textures": {
-        "default": "textures/entity/wolf/wolf"
-      },
-      "geometry": {
-        "default": "geometry.wolf"
-      },
-      "render_controllers": [
-        "controller.render.default"
-      ],
-      "spawn_egg": {
-        "base_color": "#8B1A1A",
-        "overlay_color": "#F4C2C2"
-      }
+      "materials": { "default": "entity_alphatest" },
+      "textures": { "default": "textures/entity/ruby" },
+      "geometry": { "default": "geometry.ruby_humanoid" },
+      "render_controllers": ["controller.render.default"],
+      "spawn_egg": { "base_color": "#8B1A1A", "overlay_color": "#19A39A" }
     }
   }
 }
