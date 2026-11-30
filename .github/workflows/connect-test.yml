@@ -67,10 +67,12 @@ jobs:
             try {
               const response = await fetch(`http://${host}:${port}/v1/join`, {
                 signal: controller.signal,
-                redirect: "error"
+                redirect: "manual"
               });
               const body = await response.text();
               console.log(`NetherNet HTTP endpoint status: ${response.status}`);
+              console.log(`Redirect location: ${response.headers.get("location") || "(none)"}`);
+              console.log(`Content type: ${response.headers.get("content-type") || "(none)"}`);
               console.log(`Response: ${body.slice(0, 1200) || "(empty)"}`);
             } catch (error) {
               console.error("NetherNet HTTP endpoint check failed:", {
