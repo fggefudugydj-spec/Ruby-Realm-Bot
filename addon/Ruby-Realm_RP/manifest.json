@@ -1,0 +1,17 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Ruby Realm - Resource Pack",
+    "description": "Visual resources for the Ruby companion.",
+    "uuid": "c06b4d5e-93f8-4cba-be41-7f90ac3d5e62",
+    "version": [1, 0, 0],
+    "min_engine_version": [1, 26, 0]
+  },
+  "modules": [
+    {
+      "type": "resources",
+      "uuid": "d17c5e6f-a409-4dcb-cf52-80a1bd4e6f73",
+      "version": [1, 0, 0]
+    }
+  ]
+}
