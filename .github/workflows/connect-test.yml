@@ -65,15 +65,22 @@ jobs:
             const controller = new AbortController();
             const timer = setTimeout(() => controller.abort(), 10000);
             try {
-              const response = await fetch(`http://${host}:${port}/v1/join`, {
-                signal: controller.signal,
-                redirect: "manual"
-              });
-              const body = await response.text();
-              console.log(`NetherNet HTTP endpoint status: ${response.status}`);
-              console.log(`Redirect location: ${response.headers.get("location") || "(none)"}`);
-              console.log(`Content type: ${response.headers.get("content-type") || "(none)"}`);
-              console.log(`Response: ${body.slice(0, 1200) || "(empty)"}`);
+              for (const scheme of ["http", "https"]) {
+                const url = `${scheme}://${host}:${port}/v1/join`;
+                try {
+                  const response = await fetch(url, {
+                    signal: controller.signal,
+                    redirect: "manual"
+                  });
+                  const body = await response.text();
+                  console.log(`${scheme.toUpperCase()} NetherNet endpoint status: ${response.status}`);
+                  console.log(`${scheme.toUpperCase()} redirect location: ${response.headers.get("location") || "(none)"}`);
+                  console.log(`${scheme.toUpperCase()} content type: ${response.headers.get("content-type") || "(none)"}`);
+                  console.log(`${scheme.toUpperCase()} response: ${body.slice(0, 1200) || "(empty)"}`);
+                } catch (error) {
+                  console.error(`${scheme.toUpperCase()} endpoint check failed:`, error.message);
+                }
+              }
             } catch (error) {
               console.error("NetherNet HTTP endpoint check failed:", {
                 name: error.name,
@@ -89,6 +96,7 @@ jobs:
         env:
           MC_HOST: ViableJarl7233.aternos.me
           MC_PORT: "19132"
+          MC_SIGNAL_URL: https://ViableJarl7233.aternos.me:19132
           BOT_USERNAME: Ruby
           OFFLINE_MODE: "true"
           MC_SERVER_KEY: ${{ secrets.MC_SERVER_KEY }}
@@ -109,12 +117,13 @@ jobs:
             process.exit(code);
           };
 
-          console.log(`Testing NetherNet HTTP connection to ${host}:${port}`);
+          console.log(`Testing NetherNet HTTPS signalling connection to ${host}:${port}`);
           client = bedrock.createClient({
             host, port, username,
             offline: process.env.OFFLINE_MODE !== "false",
             nethernet: {
               signalling: "http",
+              url: process.env.MC_SIGNAL_URL,
               ...(process.env.MC_SERVER_KEY ? { serverKey: process.env.MC_SERVER_KEY } : {})
             },
             connectTimeout: 20000
